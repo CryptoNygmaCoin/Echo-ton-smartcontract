@@ -6,4 +6,7 @@
 - ✅ Empty payloads  
 - ✅ Large payloads  
 - ✅ Exit code checks (low gas failure)  
-- ✅ Privileged access (future feature)
+- ✅ Owner-only write path
+- ✅ Non-owner rejected, state unchanged
+- ✅ Constructor requires ownerAddress (tests updated)
+- ✅ Privileged access enforcement validated

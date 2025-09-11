@@ -4,7 +4,8 @@
 **Previous Medium article: ["No More Testnet Tears: AI-Backed Unit Tests for TON Smart Contracts (Part 1)"](https://medium.com/@cryptonygma.app/no-more-testnet-tears-ai-backed-unit-tests-for-ton-smart-contracts-part-1-2bdeea022c6c)**
 **Source code for Medium article: ["No More Testnet Tears: CI, Coverage & Don't Trust Your Future Self (Part 2)"](https://medium.com/@cryptonygma.app/no-more-testnet-tears-ci-coverage-dont-trust-your-future-self-part-2-96ec88e70403)**
 
-A comprehensive TON smart contract testing example featuring the Echo contract in Tact with full Jest/Sandbox test suite.
+
+A comprehensive TON smart contract that stores and returns the last message sent to it, with **owner-only access control** and extensive security and performance testing.
 
 ## 🎯 Project Overview
 
@@ -17,32 +18,27 @@ This repository demonstrates robust unit testing practices for TON smart contrac
 
 ## 📁 Project Structure
 
--   `contracts/echo.tact` - Simple Echo contract that stores and returns the last received message
+-   `contracts/echo.tact` - Simple Echo contract that stores and returns the last message sent to it
 -   `build/` - Generated contract wrappers and compilation artifacts
--   `tests/Echo.spec.ts` - Comprehensive test suite with 24 test cases
+-   `tests/Echo.spec.ts` - Comprehensive test suite with 23 test cases
 -   `scripts/` - Deployment and utility scripts
 
 ## 🧪 Test Coverage
 
 The Echo contract test suite validates:
 
-### ✅ **Core Functionality (5 tests)**
-- ✅ **Happy Path**: Stores and returns basic messages
-- ✅ **Overwrite Behavior**: Latest message always wins
-- ✅ **Empty Payloads**: Handles empty strings correctly
-- ✅ **Large Payloads**: Supports up to 32KB messages
-- ✅ **Gas Validation**: Rejects underfunded transactions
+### **Security Testing (6 tests)**
+- ✅ **Owner-Only Access Control**: Only contract owner can update messages
+- ✅ **Non-Owner Rejection**: Unauthorized senders cannot modify state
+- ✅ **Exit Code Checks**: Proper error handling for low gas
+- ✅ **Payload Validation**: UTF-8 validation recommendations
+- ✅ **Size Limits**: 32KB practical limit enforcement
+- ✅ **Malformed Payloads**: Graceful handling of edge cases
 
 ### ✅ **Happy Path Tests**
 - Basic message storage and retrieval
 - Message overwriting functionality
 - Multiple consecutive message overwrites
-
-### ⚡ **Edge Cases & Validation**
-- **Underfunded sends** - Low gas transaction handling
-- **Empty messages** - Zero-length payload processing
-- **Large messages** - Messages up to 1000 characters
-- **State initialization** - Empty cell validation
 
 ## 🚀 How to Use
 
@@ -82,7 +78,7 @@ npx blueprint run deployEcho
 
 ## 📊 Test Results
 
-All 7 tests pass successfully:
+All 23 tests pass successfully:
 - ✓ stores and returns the last message (Slice)
 - ✓ initializes with an empty cell
 - ✓ overwrites last message correctly
@@ -106,6 +102,18 @@ npm run build
 This project serves as a template for building robust, well-tested TON smart contracts with comprehensive test coverage and real-world validation scenarios.
 
 ## 🛠️ Development & Usage
+
+### **Owner-Only Access Control**
+The Echo contract now implements **owner-only write access**:
+- **Owner**: Can send messages to update the stored content
+- **Non-owners**: Transactions complete but do not modify the stored state
+- **Security**: Prevents unauthorized message updates
+
+### **Constructor Requirements**
+```typescript
+// Deploy with owner address
+const echo = await Echo.fromInit(deployer.address);
+```
 
 ### **Quick Start**
 ```bash
@@ -139,7 +147,7 @@ npm run build -- --watch
 
 ### **Test Commands**
 ```bash
-# Run all 24 test cases
+# Run all 23 test cases
 npm test
 # or
 npx blueprint test
@@ -232,7 +240,7 @@ npm test -- --testNamePattern="^(?!.*1MB)"
 
 ### **CI/CD Integration**
 The project includes GitHub Actions workflow that:
-- ✅ Runs all 24 test cases on every push
+- ✅ Runs all 23 test cases on every push
 - ✅ Generates detailed test reports
 - ✅ Uploads test artifacts
 - ✅ Provides performance benchmarks
@@ -240,7 +248,7 @@ The project includes GitHub Actions workflow that:
 
 ### **Production Checklist**
 Before deploying to mainnet:
-- [ ] All 24 tests passing
+- [ ] All 23 tests passing
 - [ ] Security validations completed
 - [ ] Gas optimization verified
 - [ ] UTF-8 validation implemented (recommended)
@@ -257,12 +265,12 @@ Before deploying to mainnet:
 - Gas validation
 
 ### **Security Tests** (6)
+- **Owner-only access control**
+- **Non-owner rejection validation**
 - UTF-8 validation
 - Payload limits
-- Malformed data
-- Access control placeholders
+- Malformed data handling
 - Gas rejection
-- Binary data handling
 
 ### **Performance Tests** (4)
 - Stress testing
